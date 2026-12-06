@@ -1,7 +1,7 @@
 {
   "id": "4bad3a17-06bf-48b1-be2e-948fa1207d48",
-  "name": "bc_dev",
-  "publisher": "Default Publisher",
+  "name": "MyExtension",
+  "publisher": "Bohdan Vakh",
   "version": "1.0.0.0",
   "brief": "",
   "description": "",
