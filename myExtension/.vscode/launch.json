@@ -2,7 +2,25 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Your own server",
+            "name": "Local Docker (bc)",
+            "request": "launch",
+            "type": "al",
+            "environmentType": "OnPrem",
+            "server": "http://bc",
+            "serverInstance": "BC",
+            "authentication": "UserPassword",
+            "tenant": "default",
+            "startupObjectId": 22,
+            "startupObjectType": "Page",
+            "breakOnError": "All",
+            "launchBrowser": true,
+            "enableLongRunningSqlStatements": true,
+            "enableSqlInformationDebugger": true,
+            "schemaUpdateMode": "ForceSync",
+            "usePublicURLFromServer": true
+        },
+        {
+            "name": "Sandbox",
             "request": "launch",
             "type": "al",
             "environmentType": "OnPrem",
