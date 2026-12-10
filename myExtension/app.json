@@ -27,6 +27,7 @@
   },
   "runtime": "18.0",
   "features": [
-    "NoImplicitWith"
+    "NoImplicitWith",
+    "TranslationFile"
   ]
 }
