@@ -12,19 +12,15 @@ codeunit 50100 "Loyalty Management"
         UpdatePoints(Customer, Points);
     end;
 
-    procedure CalculatePoints(CustomerSales: Integer): Integer;
-    var
-        Points: Integer;
+    procedure CalculatePoints(CustomerSales: Decimal): Integer;
     begin
         // if credit-node is less then 0 then customer has 0 loyalty points
         if CustomerSales <= 0 then exit(0);
-        // divides and returns Integer type
-        Points := CustomerSales div 100;
 
-        exit(Points);
+        exit(CustomerSales div 100);
     end;
 
-    procedure UpdatePoints(var Customer: Record Customer; Points: Integer);
+    local procedure UpdatePoints(var Customer: Record Customer; Points: Integer);
     begin
         Customer."BVH Loyalty Points" := Points;
         Customer."BVH Loyalty Status" := GetLevelFromPoints(Points);
