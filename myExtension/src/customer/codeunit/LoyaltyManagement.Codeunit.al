@@ -1,15 +1,33 @@
 codeunit 50100 "Loyalty Management"
 {
+    // Recalculate all customers loyalty status and points
+    procedure RecalculateAllCustomers() UpdateCount: Integer;
+    var
+        Customer: Record Customer;
+    begin
+        Customer.SetAutoCalcFields("Sales (LCY)");
+        if Customer.FindSet(true) then
+            repeat
+                UpdateLoyaltyFromSales(Customer);
+                UpdateCount += 1;
+            until Customer.Next() = 0;
+    end;
+
+    // Recalculate loyalty for specific customer
     procedure UpdateLoyalty(var Customer: Record Customer)
     var
         Points: Integer;
     begin
-        // Get Sales (LCY) value
         Customer.CalcFields("Sales (LCY)");
-        // Get points from Sales (LCY) value
+        UpdateLoyaltyFromSales(Customer)
+    end;
+
+    local procedure UpdateLoyaltyFromSales(var Customer: Record Customer)
+    var
+        Points: Integer;
+    begin
         Points := CalculatePoints(Customer."Sales (LCY)");
-        // Update and Save points and points status values
-        UpdatePoints(Customer, Points);
+        ApplyLoyalty(Customer, Points);
     end;
 
     procedure CalculatePoints(CustomerSales: Decimal): Integer;
@@ -20,7 +38,7 @@ codeunit 50100 "Loyalty Management"
         exit(CustomerSales div 100);
     end;
 
-    local procedure UpdatePoints(var Customer: Record Customer; Points: Integer);
+    local procedure ApplyLoyalty(var Customer: Record Customer; Points: Integer);
     begin
         Customer."BVH Loyalty Points" := Points;
         Customer."BVH Loyalty Status" := GetLevelFromPoints(Points);
